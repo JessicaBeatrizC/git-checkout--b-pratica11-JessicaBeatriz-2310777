@@ -28,9 +28,7 @@ def test_aplicar_juros_atraso():
     resultado_sem_atraso = aplicar_juros_atraso(valor_pago, dias_ok)
     
     # Assert
-    # TODO: Corrigir o erro matemático abaixo (Juros simples de 1% ao dia)
-    # 100 + (100 * 0.01 * 5) deveria ser 105.0, não 150.0
-    assert resultado_com_atraso == 150.0   # BUG INTENCIONAL
+    assert resultado_com_atraso == 105.0   # corrigido
     assert resultado_sem_atraso == 100.0
 
 def test_validar_metodo_pagamento():
@@ -40,11 +38,16 @@ def test_validar_metodo_pagamento():
     Dica: Teste pelo menos um método aceito (ex: 'pix') e um rejeitado (ex: 'cheque').
     """
     # Arrange
+    metodo_aceito = 'pix'
+    metodo_rejeitado = 'cheque'
     
     # Act
-    
+    resultado_aceito = validar_metodo_pagamento(metodo_aceito)
+    resultado_rejeitado = validar_metodo_pagamento(metodo_rejeitado)
+
     # Assert
-    pass
+    assert resultado_aceito == True
+    assert resultado_rejeitado == False
 
 def test_processar_reembolso():
     """
@@ -54,8 +57,15 @@ def test_processar_reembolso():
     BÔNUS: Teste o valor limite (reembolso == valor_pago).
     """
     # Arrange
-    
+    valor_pago = 100
+    valor_reembolso = 50
+        
     # Act
+    resultado_valido = processar_reembolso(valor_pago, valor_reembolso)
+    resultado_invalido = processar_reembolso(valor_pago, valor_pago + valor_reembolso)
+    resultado_limite = processar_reembolso(valor_pago, valor_pago)
     
     # Assert
-    pass
+    assert resultado_valido == 50
+    assert resultado_invalido == -1
+    assert resultado_limite == 0
